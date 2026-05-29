@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+
+    <!--
+        Konfigurasi dasar: blokir semua komunikasi HTTP biasa.
+        Hanya HTTPS yang diizinkan di lingkungan PRODUCTION.
+        Hanya percaya certificate dari sistem operasi Android.
+    -->
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+
+    <!--
+        KONFIGURASI KHUSUS UNTUK DEVELOPMENT (HTTP diizinkan).
+        ⚠️ HAPUS blok <domain-config> ini sebelum rilis ke Play Store!
+        Blok ini hanya untuk keperluan praktikum/development lokal.
+    -->
+    <domain-config cleartextTrafficPermitted="true">
+
+        <!-- 10.0.2.2 = localhost dari emulator Android bawaan -->
+        <domain includeSubdomains="true">10.0.2.2</domain>
+
+        <!-- localhost untuk development di perangkat fisik lokal -->
+        <domain includeSubdomains="true">localhost</domain>
+
+        <!--
+            ⚡ PENTING: Tambahkan IP komputer kamu di sini
+            jika menggunakan perangkat fisik (HP/tablet).
+            Ganti 192.168.0.127 dengan IP komputer di jaringan WiFi kamu.
+            Cek IP komputer: buka CMD → ketik ipconfig → lihat IPv4 Address
+        -->
+        <domain includeSubdomains="true">192.168.1.7</domain>
+
+    </domain-config>
+
+</network-security-config>
